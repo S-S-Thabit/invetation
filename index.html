@@ -1,0 +1,205 @@
+2<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff5c8a" />
+  <title>دعوة عيد ميلاد | Anniversaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff4f87;
+      --hot-pink: #ff2f70;
+      --peach: #ffb38a;
+      --cream: #fff9f4;
+      --ink: #47263b;
+      --muted: #956479;
+      --lavender: #d8b7ff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Cairo", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 13% 15%, rgba(255,255,255,.72) 0 4%, transparent 5%),
+        radial-gradient(circle at 86% 12%, rgba(255,255,255,.5) 0 3%, transparent 4%),
+        linear-gradient(135deg, #ffd6e2 0%, #ffd8b5 44%, #efd7ff 100%);
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: .42;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    body::before { background: #ff75a8; top: -120px; right: -80px; }
+    body::after { background: #b78cff; bottom: -130px; left: -90px; animation-delay: -3s; }
+
+    .page { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px 48px; position: relative; }
+    .card {
+      width: min(720px, 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 40px clamp(22px, 7vw, 70px) 42px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,.72);
+      border-radius: 36px;
+      background: rgba(255, 251, 250, .78);
+      box-shadow: 0 28px 80px rgba(102, 45, 83, .2), inset 0 1px 0 white;
+      backdrop-filter: blur(15px);
+      animation: cardIn .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px dashed rgba(255,79,135,.33);
+      border-radius: 27px;
+      pointer-events: none;
+    }
+
+    .sparkle { position: absolute; color: #fff; font-size: 20px; animation: twinkle 2.2s ease-in-out infinite; }
+    .s1 { top: 40px; right: 11%; } .s2 { top: 112px; left: 9%; animation-delay: .7s; font-size: 14px; }
+    .s3 { bottom: 38px; right: 13%; animation-delay: 1.1s; font-size: 14px; } .s4 { bottom: 90px; left: 11%; animation-delay: .3s; }
+
+    .crown { font-size: 45px; display: inline-block; margin-bottom: 2px; filter: drop-shadow(0 7px 7px rgba(211,122,0,.2)); animation: bob 2.7s ease-in-out infinite; }
+    .eyebrow { margin: 0; color: var(--pink); font-size: .86rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+    h1 { margin: 6px 0 9px; color: var(--hot-pink); font-family: Pacifico, cursive; font-size: clamp(2.3rem, 9vw, 4.5rem); line-height: 1.2; font-weight: 400; text-shadow: 3px 4px 0 rgba(255,255,255,.78); direction: ltr; }
+    .subtitle { margin: 0 auto 21px; max-width: 480px; color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 700; line-height: 1.9; }
+    .date-pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; margin-bottom: 25px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, var(--pink), #ff9069); box-shadow: 0 9px 20px rgba(255,79,135,.25); font-weight: 800; direction: ltr; }
+    .date-pill span { font-size: 1.1rem; }
+
+    .question { margin: 0 0 5px; font-size: clamp(1.25rem, 4.2vw, 1.75rem); line-height: 1.65; font-weight: 800; }
+    .question.fr { direction: ltr; color: var(--ink); }
+    .question.ar { color: var(--hot-pink); font-size: clamp(1.1rem, 3.7vw, 1.45rem); }
+    .divider { width: 74px; height: 4px; margin: 18px auto 22px; border-radius: 20px; background: linear-gradient(90deg, #ffb46f, #ff4f87, #b78cff); }
+
+    .choices { position: relative; display: flex; justify-content: center; align-items: center; gap: 15px; min-height: 100px; direction: ltr; touch-action: manipulation; }
+    .choice {
+      min-width: 142px; min-height: 52px; padding: 13px 22px; border: 0; border-radius: 18px; color: white; font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease; position: relative; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+    .choice:hover { transform: translateY(-4px) scale(1.03); }
+    .yes { background: linear-gradient(135deg, #ff4f87, #ff7e63); box-shadow: 0 12px 23px rgba(255,79,135,.32); }
+    .no { background: linear-gradient(135deg, #9d80b8, #74628f); box-shadow: 0 10px 20px rgba(116,98,143,.22); }
+    .hint { margin: 11px 0 0; color: #af8295; font-size: .78rem; opacity: .9; }
+    .closing { margin: 28px 0 0; color: var(--ink); font-size: 1.05rem; font-weight: 700; line-height: 2; }
+    .closing span { color: var(--pink); font-size: .94rem; direction: ltr; display: block; }
+    .signature { margin-top: 20px; color: var(--pink); font-family: Pacifico, cursive; font-size: 1.1rem; direction: ltr; }
+
+    .toast { position: fixed; z-index: 20; inset: auto 16px 24px; max-width: 420px; margin: auto; padding: 15px 20px; border-radius: 18px; color: white; background: #47263b; box-shadow: 0 15px 35px rgba(71,38,59,.25); font-weight: 700; opacity: 0; transform: translateY(25px); pointer-events: none; transition: .35s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .heart { position: fixed; bottom: -30px; z-index: 0; pointer-events: none; animation: floatUp linear forwards; }
+    .confetti { position: fixed; z-index: 30; top: -20px; width: 10px; height: 18px; pointer-events: none; animation: fall 2.4s ease-in forwards; }
+
+    @keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes drift { to { transform: translate(32px, 22px) scale(1.1); } }
+    @keyframes bob { 50% { transform: translateY(-8px) rotate(5deg); } }
+    @keyframes twinkle { 50% { opacity: .25; transform: scale(.7) rotate(18deg); } }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+    @media (max-width: 480px) { .card { padding: 30px 17px 34px; border-radius: 28px; } .choices { gap: 9px; min-height: 116px; } .choice { min-width: 0; width: 46%; padding-inline: 8px; font-size: .96rem; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="دعوة عيد الميلاد">
+      <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span><span class="sparkle s4">✧</span>
+      <div class="crown">👑</div>
+      <p class="eyebrow">A SPECIAL INVITATION</p>
+      <h1>Birthday Girl</h1>
+      <p class="subtitle">احتفال صغير، فرحة كبيرة، ووجودكم هو أجمل هدية 🎀</p>
+      <div class="date-pill"><span>🎂</span> 02 / 02 / 2002 <span>✨</span></div>
+
+      <p class="question fr">Serez-vous présents à mon anniversaire&nbsp;?</p>
+      <p class="question ar">هل ستحتفلوا بعيد ميلادي؟</p>
+      <div class="divider"></div>
+
+      <div class="choices" id="choices">
+        <button class="choice yes" id="yesBtn">Oui&nbsp; نعم 💖</button>
+        <button class="choice no" id="noBtn">Non&nbsp; لا 🙈</button>
+      </div>
+      <p class="closing">J’espère vous voir nombreux<br><span>أتمنى أراكم جميعًا، حضوركم يسعدني</span></p>
+      <div class="signature">With love ♡</div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status">يا سلام! تم تسجيل حضوركم 💕 ننتظركم بكل حب!</div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const choices = document.getElementById('choices');
+    const toast = document.getElementById('toast');
+    let tries = 0;
+
+    function escapeNo() {
+      tries++;
+      const box = choices.getBoundingClientRect();
+      const button = noBtn.getBoundingClientRect();
+      const maxX = Math.max(0, box.width - button.width);
+      const maxY = Math.max(0, box.height - button.height);
+      const x = Math.floor(Math.random() * (maxX + 1)) - maxX / 2;
+      const y = Math.floor(Math.random() * (maxY + 1)) - maxY / 2;
+      noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 12 - 6}deg)`;
+    }
+
+    noBtn.addEventListener('mouseenter', escapeNo);
+    noBtn.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.pointerType === 'pen') event.preventDefault();
+      escapeNo();
+    }, { passive: false });
+    noBtn.addEventListener('focus', escapeNo);
+    noBtn.addEventListener('click', event => { event.preventDefault(); escapeNo(); });
+
+    function makeConfetti() {
+      const colors = ['#ff4f87', '#ff9b70', '#b78cff', '#ffd166', '#72d6c9', '#ffffff'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        piece.style.animationDelay = Math.random() * .65 + 's';
+        piece.style.animationDuration = 1.8 + Math.random() * 1.5 + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      makeConfetti();
+      toast.classList.add('show');
+      yesBtn.textContent = 'تم الحضور! 🎉';
+      yesBtn.disabled = true;
+      yesBtn.style.cursor = 'default';
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    });
+
+    const hearts = ['♡', '♥', '✦', '✧'];
+    function spawnHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.color = ['#ff4f87', '#ff9b70', '#b78cff'][Math.floor(Math.random() * 3)];
+      heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+      heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }
+    setInterval(spawnHeart, 850);
+    for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 300);
+  </script>
+</body>
+</html>
